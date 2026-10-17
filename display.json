@@ -7,7 +7,7 @@
   "stage": "10",
   "kind": "web",
   "class": "execution",
-  "app": "APK:Softapps/SCANALYZER_SUITE/Scanalyzer.Like.audio/Web_Front/dist/index.html?solo=1#/groups",
+  "app": "APK:Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/dist/index.html?solo=1#/groups",
   "arraysIn": [
     "category_taxonomy_tree"
   ],

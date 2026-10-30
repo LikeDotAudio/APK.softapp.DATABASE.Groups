@@ -12,4 +12,4 @@ Is `DATABASE.Groups` deployed? Written by `.apk.scripts/smoke.py` from the modul
 
 Re-run: `python3 .apk.scripts/smoke.py PODS/POD.THIN/Softapps/DATABASE/DATABASE.Groups`
 
-<!-- smoke:sig 7da65e4036b1 since 2026-10-30 12:51 EDT -->
+<!-- smoke:sig 317eba2af8d9 since 2026-10-30 12:51 EDT -->

@@ -18,7 +18,7 @@
     "APK.audio/Gui/Display/Scanalyzer_Groups",
     "apkos/scanalyzer/handoff"
   ],
-  "description": "EXECUTION: DEVICE UNDER TEST \u2014 Hierarchical acoustic role -> group -> subgroup tree browser with complete CSV data export.",
+  "description": "EXECUTION: DEVICE UNDER TEST \u2014 Counts the samples in the current Scanalyzer view by UCS category and subcategory. Read-only; exports nothing.",
   "topic": "APK.audio/Gui/Display/Scanalyzer_Groups",
   "autostart": false
 }

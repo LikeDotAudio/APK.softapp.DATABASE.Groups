@@ -8,16 +8,6 @@
   "kind": "web",
   "class": "execution",
   "app": "APK:Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/dist/index.html?solo=1#/groups",
-  "arraysIn": [
-    "category_taxonomy_tree"
-  ],
-  "dataOut": [
-    "exported_csv_table"
-  ],
-  "dataChannels": [
-    "APK.audio/Gui/Display/Scanalyzer_Groups",
-    "apkos/scanalyzer/handoff"
-  ],
   "description": "EXECUTION: DEVICE UNDER TEST \u2014 Counts the samples in the current Scanalyzer view by UCS category and subcategory. Read-only; exports nothing.",
   "topic": "APK.audio/Gui/Display/Scanalyzer_Groups",
   "autostart": false

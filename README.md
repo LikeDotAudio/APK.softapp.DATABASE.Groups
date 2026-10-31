@@ -11,7 +11,7 @@
 This repository is two files: this README and `display.json`. It puts **Groups** on the
 launcher; the screen it names is built and shipped by the Scanalyzer
 (`Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio`). The Scanalyzer also reaches this folder
-through a symlink, `SCANALYZER.Like.audio/02_DATABASES/DATABASE.Groups -> ../../DATABASE.Groups`.
+through a symlink, `SCANALYZER.Like.audio/02_DATABASES/DATABASE.Groups -> ../../../DATABASE/DATABASE.Groups`.
 
 ## What the screen does
 
@@ -43,14 +43,18 @@ takes `name`, `icon`, `description`, `stage` (`"10"`, so the folder files at pip
 `role`, `feeds` and `group`. With no `entry` and no page in the folder, the launcher opens the
 folder itself.
 
-The other keys are inert under that reader:
+`app` is read only by `list_displays()`, which walks `APK:OS/` and not `Softapps/`; it names the
+screen, `APK:Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/dist/index.html?solo=1#/groups`.
+The manifest carries no `topic`: the screen talks to nothing over MQTT (hand-offs are a
+`postMessage`).
 
-| Key | Value | Status |
-|---|---|---|
-| `app` | `APK:Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/dist/index.html?solo=1#/groups` | read only by `list_displays()`, which walks `APK:OS/` and not `Softapps/` |
-| `topic` | `APK.audio/Gui/Display/Scanalyzer_Groups` | nothing publishes or subscribes to it |
-| `dataChannels` | `APK.audio/Gui/Display/Scanalyzer_Groups`, `apkos/scanalyzer/handoff` | no code uses either; the hand-off is a `postMessage` |
-| `arraysIn` / `dataOut` | `category_taxonomy_tree` / `exported_csv_table` | no reader; there is no CSV export |
+## Check
+
+`python3 check.py` — fails if `#/groups` is no longer in the Scanalyzer's `TAB_IDS`
+(`Web_Front/src/App.tsx`), if `Web_Front` has lost its page or build script, or if the manifest
+drifts back to an inert `topic` or a CSV promise. The built `dist/index.html` is gitignored, so its
+absence is a warning. It takes other manifests too:
+`python3 check.py ../../../OS/Scanalyzer*/display.json` checks every OS Scanalyzer launcher.
 
 ## Philosophy
 

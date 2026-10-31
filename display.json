@@ -1,6 +1,6 @@
 {
   "id": "Scanalyzer_Groups",
-  "name": "Groups & CSV",
+  "name": "Groups",
   "icon": "\ud83d\udcc1",
   "group": "Scanalyzer",
   "subGroup": "2 \u00b7 Views",
@@ -8,7 +8,6 @@
   "kind": "web",
   "class": "execution",
   "app": "APK:Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/dist/index.html?solo=1#/groups",
-  "description": "EXECUTION: DEVICE UNDER TEST \u2014 Counts the samples in the current Scanalyzer view by UCS category and subcategory. Read-only; exports nothing.",
-  "topic": "APK.audio/Gui/Display/Scanalyzer_Groups",
+  "description": "VIEW: UCS COUNTS \u2014 Counts the samples in the current Scanalyzer view by UCS category and subcategory. Read-only; exports nothing.",
   "autostart": false
 }

@@ -40,11 +40,10 @@ Scanalyzer writes is the Extractor's `<name>.regions.csv`.
 `display.json` is read by `walk_project()` / `place_app()` in
 `PODS/POD.THIN/WEB.OsApi/SRC/server.py`, the reader for folders under `Softapps/`. That reader
 takes `name`, `icon`, `description`, `stage` (`"10"`, so the folder files at pipeline stage 10),
-`role`, `feeds` and `group`. With no `entry` and no page in the folder, the launcher opens the
-folder itself.
-
-`app` is read only by `list_displays()`, which walks `APK:OS/` and not `Softapps/`; it names the
-screen, `APK:Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/dist/index.html?solo=1#/groups`.
+`role`, `feeds`, `group` — and `app`: a portal path (`APK:…`) is carried onto the tile, and the
+Launch Pad frames it instead of the folder (`place_app()`, LOOSE-web-osapi-the-launch-pads). So
+the tile opens the screen,
+`APK:Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/dist/index.html?solo=1#/groups`.
 The manifest carries no `topic`: the screen talks to nothing over MQTT (hand-offs are a
 `postMessage`).
 

@@ -1,7 +1,7 @@
 # Architecture — DATABASE.Groups
 
 ## What is here
-`display.json` (id `Scanalyzer_Groups`, group `Scanalyzer`, sub-group `2 · Views`, stage `10`) and documentation. The Scanalyzer also reaches this folder through the symlink `SCANALYZER.Like.audio/02_DATABASES/DATABASE.Groups`.
+`display.json` (id `Scanalyzer_Groups`, group `Scanalyzer`, sub-group `2 · Views`, stage `10`) and documentation. The Scanalyzer's `02_DATABASES/` symlinks into this family were removed on 2026-10-30 (SCANALYZER.Like.audio), so nothing reaches this folder by file path.
 
 ## How it is opened
 `app` = `APK:Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/dist/index.html?solo=1#/groups`. `groups` is in `TAB_IDS` (`SCANALYZER.Like.audio/Web_Front/src/App.tsx` `TAB_IDS`); `?solo=1` hides the Scanalyzer chrome (`SCANALYZER.Like.audio/Web_Front/src/soloWindow.ts`). Hand-offs go to the parent frame by `postMessage({ apkos: 'scanalyzer', … })`, answered by `PODS/POD.THIN/OS/Scanalyzer/hand-off/scanalyzer-hand-off.js`.

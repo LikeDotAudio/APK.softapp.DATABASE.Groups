@@ -10,8 +10,7 @@
 
 This repository is two files: this README and `display.json`. It puts **Groups** on the
 launcher; the screen it names is built and shipped by the Scanalyzer
-(`Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio`). The Scanalyzer also reaches this folder
-through a symlink, `SCANALYZER.Like.audio/02_DATABASES/DATABASE.Groups -> ../../../DATABASE/DATABASE.Groups`.
+(`Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio`). The Scanalyzer's `02_DATABASES/` symlinks into this family were removed on 2026-10-30 (SCANALYZER.Like.audio), so nothing reaches this folder by file path.
 
 ## What the screen does
 

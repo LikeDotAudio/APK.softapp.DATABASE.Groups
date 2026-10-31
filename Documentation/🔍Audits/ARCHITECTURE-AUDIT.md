@@ -16,7 +16,7 @@ A launcher manifest only: `display.json` that opens the Scanalyzer's `#/groups` 
 ## Scorecard
 | Category | Score (0–3) | Finding |
 |---|---|---|
-| Coupling & Cohesion | 2 | Depends on another repo's built `dist/` path and hash route (now checked); the Scanalyzer reaches back in by symlink (its choice; kept by design here) |
+| Coupling & Cohesion | 2 | Depends on another repo's built `dist/` path and hash route (now checked); the Scanalyzer's reverse symlink was removed 2026-10-30 |
 | Boundary Integrity | 3 | No code, no libraries, nothing published |
 | Duplication Control | 3 | The screen's code is not copied here |
 | Testing & Contracts | 3 | `check.py` verifies the route against `TAB_IDS` and the Web_Front app (delivered) |
@@ -26,6 +26,6 @@ Score key: 3 meets the standard · 2 minor gaps · 1 significant gaps · 0 absen
 ## Findings
 1. **Good: no code, no copy.** The repo is README + [`display.json`](../../display.json); the screen lives once in `SCANALYZER.Like.audio/Web_Front/src/components/GroupsTab/GroupsTab.tsx`.
 2. **Coupled to a build artefact path and a hidden route.** `app` names `Web_Front/dist/index.html?solo=1#/groups`; `#/groups` is not on the Scanalyzer's own tab strip, so the hash in this manifest is the only entry. `check.py` now fails when the route leaves `TAB_IDS`.
-3. **Reverse symlink.** `SCANALYZER.Like.audio/02_DATABASES/DATABASE.Groups -> ../../../DATABASE/DATABASE.Groups`. The dependency points both ways; the symlink is the Scanalyzer's. Retiring this folder into an OS display was considered and kept by design (PRINCIPLES).
+3. **Resolved — reverse symlink.** The Scanalyzer removed `02_DATABASES/DATABASE.Groups` on 2026-10-30. Retiring this folder into an OS display was considered and kept by design (PRINCIPLES).
 
 Delivered items were removed from this page; see [🌍Publishing/DELIVERY.md](../%F0%9F%8C%8DPublishing/DELIVERY.md#delivered-from-the-2026-10-30-audit).

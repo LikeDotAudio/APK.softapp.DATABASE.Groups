@@ -14,4 +14,4 @@ A launcher manifest; the screen it opens is the Scanalyzer's Groups tab (`PODS/P
 - `#/groups` is reachable only by hash; it is not on the Scanalyzer's own tab strip. `check.py` fails if the route leaves `TAB_IDS`, so a rename is caught by hand-run check rather than in production.
 
 ## Kept by design
-- **This folder keeps its own `display.json`** rather than becoming an OS display with a `launcher` pointer (the DATABASE.Favorites shape). Favorites moved because there were two drifting copies of one manifest; Groups has exactly one, so moving it removes no duplicate and only changes which repo holds the same file. The Scanalyzer's `02_DATABASES/DATABASE.Groups` symlink is that repo's choice of how to list its views.
+- **This folder keeps its own `display.json`** rather than becoming an OS display with a `launcher` pointer (the DATABASE.Favorites shape). Favorites moved because there were two drifting copies of one manifest; Groups has exactly one, so moving it removes no duplicate and only changes which repo holds the same file. (The Scanalyzer's `02_DATABASES/DATABASE.Groups` symlink was removed 2026-10-30.)

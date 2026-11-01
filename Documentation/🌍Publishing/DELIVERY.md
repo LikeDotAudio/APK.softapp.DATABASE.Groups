@@ -18,3 +18,6 @@ Repository: `https://github.com/LikeDotAudio/APK.softapp.DATABASE.Groups.git`
 - **Route check** — `check.py` fails when `#/groups` leaves the Scanalyzer's `TAB_IDS`, when Web_Front loses its page/build script, or when the manifest drifts back. Verified: `python3 check.py` OK; a copy with `#/grups` → FAIL exit 1; `python3 check.py ../../../OS/Scanalyzer*/display.json` → OK, 10 OS launchers.
 - **Retire into an OS display** — Kept by design: this is the only copy of the manifest (the Favorites move removed a duplicate; here there is none), so moving it would only relocate one file. Reason written in PRINCIPLES "Kept by design".
 - **Reverse symlink removed upstream** — SCANALYZER.Like.audio dropped `02_DATABASES/DATABASE.Groups` (S01, 2026-10-30); README, architecture and principles updated.
+
+## Releases
+- **Released `2.0.0`, tag `v2.0.0`** (2026-11-01, ROAD-3452, the owner's V2) — no SDK pin; every manifest says 2.0.0; GitHub release `v2.0.0`.

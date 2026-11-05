@@ -15,7 +15,8 @@ For every manifest whose `app` points into SCANALYZER.Like.audio/Web_Front:
      a failure.
 Also fails on the manifest drift the 2026-10-30 audit found here: a `topic`
 nothing uses, or a name promising a CSV the screen does not export.
-Exit 0 = fine, 1 = a broken link. Needs the APK.audio monorepo checkout.
+Exit 0 = fine, 1 = a broken link or a display.json that does not parse
+(named, with the line and column, never a traceback). Needs the APK.audio monorepo checkout.
 """
 import json
 import pathlib
@@ -25,6 +26,45 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parent
 SOFTAPPS_PREFIX = "APK:Softapps/"
 SCANALYZER = "SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front"
+
+
+def bad_manifest(path, err):
+    """A display.json that does not parse, as a plain problem with the fix —
+    not a traceback. Uses the bench's error catalogue
+    (apkaudio_contracts.problems) when it is importable; a short message when
+    it is not, since this check must run with nothing installed."""
+    if isinstance(err, json.JSONDecodeError):
+        detail = f"{path}: line {err.lineno}, column {err.colno}: {err.msg}"
+        code = "bad_json"
+        own = [f"Open {path.name} at line {err.lineno}, column {err.colno} (a missing comma, "
+               "a trailing comma or an unquoted key is the usual cause) and fix it, then rerun."]
+    else:
+        detail = f"{path}: {err.strerror or err}"
+        code = "config_invalid"
+        own = [f"Check {path} exists and is readable, then rerun."]
+    try:
+        from apkaudio_contracts.problems import problem, problem_text
+    except ImportError:
+        # Not installed: a checkout carries the same package in contracts/python
+        # (as MANAGER.Docktor/SRC/manager/paths.py finds it).
+        checkout = next((q / "contracts" / "python" for q in HERE.parents
+                         if (q / "contracts" / "python" / "apkaudio_contracts").is_dir()), None)
+        if checkout is None:
+            return f"{detail}\n  Fix: {own[0]}"
+        sys.path.insert(0, str(checkout))
+        try:
+            from apkaudio_contracts.problems import problem, problem_text
+        except ImportError:
+            return f"{detail}\n  Fix: {own[0]}"
+    return problem_text(problem(code, detail=detail, subject=path.name, fix=own))
+
+
+def read_manifest(path):
+    """(manifest, None), or (None, the problem text) when it cannot be read."""
+    try:
+        return json.loads(path.read_text(encoding="utf-8")), None
+    except (json.JSONDecodeError, OSError) as err:
+        return None, bad_manifest(path, err)
 
 
 def softapps_root():
@@ -41,7 +81,10 @@ def tab_ids(web_front):
 
 
 def check(manifest_path, softapps, failures, warnings):
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest, bad = read_manifest(manifest_path)
+    if bad is not None:
+        failures.append(bad)
+        return 0
     label = manifest.get("id", manifest_path.parent.name)
     app = manifest.get("app", "")
     if manifest_path.parent == HERE:

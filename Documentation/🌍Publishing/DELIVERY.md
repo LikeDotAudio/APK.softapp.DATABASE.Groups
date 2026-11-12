@@ -12,6 +12,12 @@ The submodule bump into the root; the node image rebuilds and the local Scanalyz
 
 Repository: `https://github.com/LikeDotAudio/APK.softapp.DATABASE.Groups.git`
 
+## Delivered 2026-11-04
+
+From this repository's own commits (the commit message is the record):
+
+- feat(softapp): errors with a way back, and what the app takes in, puts out and lets you control (`54b0257`)
+
 ## Delivered from the 2026-10-30 audit
 
 - **Manifest and README agree** — `display.json` `name` is "Groups" (no "& CSV"), the `description` opens "VIEW: UCS COUNTS" instead of "EXECUTION: DEVICE UNDER TEST", the inert `topic` is gone; README's manifest section lists only keys that exist and gives the real symlink target `../../../DATABASE/DATABASE.Groups`. The tile stays in the OS launcher under Scanalyzer › 2 · Views (WEB.OsApi walker).

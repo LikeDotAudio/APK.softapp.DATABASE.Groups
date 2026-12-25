@@ -6,7 +6,7 @@
 ## How it is opened
 `app` = `APK:Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/dist/index.html?solo=1#/groups`. `groups` is in `TAB_IDS` (`SCANALYZER.Like.audio/Web_Front/src/App.tsx` `TAB_IDS`); `?solo=1` hides the Scanalyzer chrome (`SCANALYZER.Like.audio/Web_Front/src/soloWindow.ts`). Hand-offs go to the parent frame by `postMessage({ apkos: 'scanalyzer', … })`, answered by `PODS/POD.THIN/OS/Scanalyzer/hand-off/scanalyzer-hand-off.js`.
 
-The Softapps walker (`walk_project()` / `place_app()` in `PODS/POD.THIN/WEB.OsApi/SRC/server.py`) reads `name`, `icon`, `description`, `stage`, `role`, `feeds`, `group`, and carries `app` (a portal path) onto the tile, which the Launch Pad frames instead of the folder. No `topic`.
+The Softapps walker (`walk_project()` / `place_app()` in `PODS/POD.THIN/WEB.OsApi/SRC/osapi/apps.py`) reads `name`, `icon`, `description`, `stage`, `role`, `feeds`, `group`, and carries `app` (a portal path) onto the tile, which the Launch Pad frames instead of the folder. No `topic`.
 
 `check.py` verifies the `app` route against `TAB_IDS` and the Web_Front app (see README "Check").
 

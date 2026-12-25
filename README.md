@@ -37,7 +37,7 @@ Scanalyzer writes is the Extractor's `<name>.regions.csv`.
 ## The manifest
 
 `display.json` is read by `walk_project()` / `place_app()` in
-`PODS/POD.THIN/WEB.OsApi/SRC/server.py`, the reader for folders under `Softapps/`. That reader
+`PODS/POD.THIN/WEB.OsApi/SRC/osapi/apps.py`, the reader for folders under `Softapps/`. That reader
 takes `name`, `icon`, `description`, `stage` (`"10"`, so the folder files at pipeline stage 10),
 `role`, `feeds`, `group` — and `app`: a portal path (`APK:…`) is carried onto the tile, and the
 Launch Pad frames it instead of the folder (`place_app()`, LOOSE-web-osapi-the-launch-pads). So
@@ -71,3 +71,10 @@ absence is a warning. It takes other manifests too:
 
 ## 📚 Wiki
 Principles, architecture and delivery: [Documentation/README.md](Documentation/README.md).
+
+## Manual, contracts, character, ideas
+
+- [Manual](Documentation/🧩Manual%20and%20Artifacts/MANUAL.md) (Simplified Technical English)
+- [Contracts](Documentation/🤝Standards%20and%20Protocols/CONTRACTS.md)
+- [Character](Documentation/🏛Philosophy/CHARACTER.md)
+- [Development ideas](Documentation/💡Notes%20and%20Ideas/DEVELOPMENT-IDEAS.md)

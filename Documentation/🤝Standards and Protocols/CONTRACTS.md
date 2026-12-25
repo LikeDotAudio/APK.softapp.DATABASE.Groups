@@ -20,5 +20,13 @@
 | Contract | Kept at |
 |---|---|
 | `#/groups` is in `TAB_IDS` | `SCANALYZER.Like.audio/Web_Front/src/App.tsx:42` |
-| `?solo=1` removes the header; hand-offs use `postMessage({apkos:'scanalyzer'})` | `Web_Front/src/soloWindow.ts:22-41` |
+| `?solo=1` removes the header; hand-offs use `postMessage({apkos:'scanalyzer'})` | `Web_Front/src/soloWindow.ts:22-41` (parent answers in `APK:OS/Scanalyzer/hand-off/`) |
 | The table counts `filteredData` | `Web_Front/src/components/GroupsTab/GroupsTab.tsx:15-34` |
+
+The manifest also sets `kind: web`, `class: execution`, `autostart: false`. `check.py` also requires `Web_Front/index.html` and a `build` script in `Web_Front/package.json`, warns (`WARN`) when `dist/index.html` is not built, and prints `FAIL`/`OK` lines (`check.py:99-134`).
+
+## Audit coverage
+
+Read line by line: `check.py`, `display.json`.
+
+Not read: `README.md` and other documentation pages.

@@ -7,7 +7,7 @@ This folder puts the **Groups** tile on the Launch Pad. The tile opens a count t
 ## Before you start
 
 - You need the APK.audio operating system.
-- The Scanalyzer front end must be built.
+- You must build the Scanalyzer front end.
 - You need a sample library in the Scanalyzer.
 
 ## Install and start

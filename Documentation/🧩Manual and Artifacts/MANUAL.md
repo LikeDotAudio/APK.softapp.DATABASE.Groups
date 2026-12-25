@@ -43,6 +43,6 @@ To check the tile link, run `python3 check.py` in this folder.
 
 ## Limits
 
-- The window is read-only.
+- The window only shows data.
 - The window exports no file.
 - The tab is not on the Scanalyzer tab strip. Only the hash opens it.
